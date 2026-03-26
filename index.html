@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -35,28 +35,28 @@
       </div>
 
       <div class="cat-pills">
-        <button class="cat-pill active" data-cat="All" data-target="near-you-grid">
+        <button class="cat-pill active" data-cat="All" data-target="near-you-grid" data-scroll="near-you">
           <span class="cat-pill-dot" style="background:var(--accent)"></span> All
         </button>
-        <button class="cat-pill" data-cat="Sports" data-target="near-you-grid">
+        <button class="cat-pill" data-cat="Sports" data-target="near-you-grid" data-scroll="section-sports">
           <span class="cat-pill-dot" style="background:#22C55E"></span> Sports
         </button>
-        <button class="cat-pill" data-cat="Music" data-target="near-you-grid">
+        <button class="cat-pill" data-cat="Music" data-target="near-you-grid" data-scroll="section-music">
           <span class="cat-pill-dot" style="background:#FF3CAC"></span> Music
         </button>
-        <button class="cat-pill" data-cat="Student" data-target="near-you-grid">
+        <button class="cat-pill" data-cat="Student" data-target="near-you-grid" data-scroll="section-student">
           <span class="cat-pill-dot" style="background:#00A8FF"></span> Student
         </button>
-        <button class="cat-pill" data-cat="Arts" data-target="near-you-grid">
+        <button class="cat-pill" data-cat="Arts" data-target="near-you-grid" data-scroll="section-food-arts">
           <span class="cat-pill-dot" style="background:#FFD60A"></span> Arts
         </button>
-        <button class="cat-pill" data-cat="Food" data-target="near-you-grid">
+        <button class="cat-pill" data-cat="Food" data-target="near-you-grid" data-scroll="section-food-arts">
           <span class="cat-pill-dot" style="background:#FF6B2B"></span> Food
         </button>
-        <button class="cat-pill" data-cat="Networking" data-target="near-you-grid">
+        <button class="cat-pill" data-cat="Networking" data-target="near-you-grid" data-scroll="near-you">
           <span class="cat-pill-dot" style="background:#7C3AED"></span> Networking
         </button>
-        <button class="cat-pill" data-cat="Community" data-target="near-you-grid">
+        <button class="cat-pill" data-cat="Community" data-target="near-you-grid" data-scroll="near-you">
           <span class="cat-pill-dot" style="background:#06B6D4"></span> Community
         </button>
       </div>
@@ -78,13 +78,13 @@
   <section class="hero">
     <div class="hero-bg">
       <div class="hero-slide">
-        <img src="https://picsum.photos/seed/concert/1600/600" alt="Coldplay Concert">
+        <img src="https://thumbs.6sqft.com/wp-content/uploads/2021/07/13123945/The-Rooftop-at-Pier-17-concert.jpg?w=1560&format=webp" alt="Coldplay Concert">
       </div>
       <div class="hero-slide">
-        <img src="https://picsum.photos/seed/ade/1600/600" alt="ADE">
+        <img src="https://api-www.louvre.fr/sites/default/files/2021-01/cour-napoleon-et-pyramide-de-nuit-nocturnes-du-samedi.jpg" alt="ADE">
       </div>
       <div class="hero-slide">
-        <img src="https://picsum.photos/seed/soccer/1600/600" alt="Ajax vs PSV">
+        <img src="https://www.osu.ca/_uploads/59e61c6fbc575e47325b3194/main-photo.jpg" alt="Ajax vs PSV">
       </div>
     </div>
     <div class="hero-overlay"></div>
@@ -125,7 +125,7 @@
   <!-- =========================================
        MUSIC EVENTS ROW
        ========================================= -->
-  <section class="section animate-on-scroll">
+  <section class="section animate-on-scroll" id="section-music">
     <div class="section-header">
       <h2 class="section-title">
         <div class="section-title-icon" style="background:rgba(255,60,172,0.12);color:#FF3CAC">
@@ -149,7 +149,7 @@
   <!-- =========================================
        SPORTS ROW
        ========================================= -->
-  <section class="section animate-on-scroll">
+  <section class="section animate-on-scroll" id="section-sports">
     <div class="section-header">
       <h2 class="section-title">
         <div class="section-title-icon" style="background:rgba(34,197,94,0.12);color:#22C55E">
@@ -173,7 +173,7 @@
   <!-- =========================================
        STUDENT ROW
        ========================================= -->
-  <section class="section animate-on-scroll">
+  <section class="section animate-on-scroll" id="section-student">
     <div class="section-header">
       <h2 class="section-title">
         <div class="section-title-icon" style="background:rgba(0,168,255,0.12);color:#00A8FF">
@@ -315,7 +315,7 @@
   <!-- =========================================
        FOOD & ARTS ROW
        ========================================= -->
-  <section class="section animate-on-scroll">
+  <section class="section animate-on-scroll" id="section-food-arts">
     <div class="section-header">
       <h2 class="section-title">
         <div class="section-title-icon" style="background:rgba(255,107,43,0.12);color:#FF6B2B">

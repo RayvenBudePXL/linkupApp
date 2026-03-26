@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', function () {
   // =========================================
   // THEME TOGGLE
   // =========================================
-  const savedTheme = localStorage.getItem('linkup-theme') || 'dark';
+  const savedTheme = localStorage.getItem('linkup-theme') || 'light';
   document.documentElement.setAttribute('data-theme', savedTheme);
 
   const themeToggles = document.querySelectorAll('.theme-toggle');
@@ -395,6 +395,17 @@ document.addEventListener('DOMContentLoaded', function () {
       const targetId = this.dataset.target || 'near-you-grid';
       const filtered = cat === 'All' ? EVENTS : EVENTS.filter(e => e.category === cat);
       renderEventCards(filtered.slice(0, 8), targetId);
+
+      // Scroll to the corresponding section
+      const scrollId = this.dataset.scroll;
+      if (scrollId) {
+        const section = document.getElementById(scrollId);
+        if (section) {
+          const navbarH = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--navbar-h')) || 80;
+          const y = section.getBoundingClientRect().top + window.scrollY - navbarH - 16;
+          window.scrollTo({ top: y, behavior: 'smooth' });
+        }
+      }
     });
   });
 
