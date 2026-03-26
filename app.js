@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', function () {
   // =========================================
   // THEME TOGGLE
   // =========================================
-  const savedTheme = localStorage.getItem('linkup-theme') || 'light';
+  const savedTheme = localStorage.getItem('linkup-theme') || 'dark';
   document.documentElement.setAttribute('data-theme', savedTheme);
 
   const themeToggles = document.querySelectorAll('.theme-toggle');
