@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LinkUp — Discover, Connect and LinkUp</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .hero-slide { position: absolute; inset: 0; transition: opacity 0.8s ease; }
+    .hero-slide:not(:first-child) { opacity: 0; }
+    .hero-slide img { width: 100%; height: 100%; object-fit: cover; }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================
+       NAVBAR
+       ========================================= -->
+  <nav class="navbar">
+    <div class="navbar-left">
+      <a href="index.html" class="logo" title="Discover, Connect and LinkUp">
+        <img src="IMG-20260326-WA0003-removebg-preview.png" alt="LinkUp" class="logo-img">
+      </a>
+    </div>
+
+    <div class="navbar-center">
+      <div class="search-wrap">
+        <span class="search-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </span>
+        <input type="text" class="search-input" placeholder="Search events, venues, artists…">
+      </div>
+
+      <div class="cat-pills">
+        <button class="cat-pill active" data-cat="All" data-target="near-you-grid">
+          <span class="cat-pill-dot" style="background:var(--accent)"></span> All
+        </button>
+        <button class="cat-pill" data-cat="Sports" data-target="near-you-grid">
+          <span class="cat-pill-dot" style="background:#22C55E"></span> Sports
+        </button>
+        <button class="cat-pill" data-cat="Music" data-target="near-you-grid">
+          <span class="cat-pill-dot" style="background:#FF3CAC"></span> Music
+        </button>
+        <button class="cat-pill" data-cat="Student" data-target="near-you-grid">
+          <span class="cat-pill-dot" style="background:#00A8FF"></span> Student
+        </button>
+        <button class="cat-pill" data-cat="Arts" data-target="near-you-grid">
+          <span class="cat-pill-dot" style="background:#FFD60A"></span> Arts
+        </button>
+        <button class="cat-pill" data-cat="Food" data-target="near-you-grid">
+          <span class="cat-pill-dot" style="background:#FF6B2B"></span> Food
+        </button>
+        <button class="cat-pill" data-cat="Networking" data-target="near-you-grid">
+          <span class="cat-pill-dot" style="background:#7C3AED"></span> Networking
+        </button>
+        <button class="cat-pill" data-cat="Community" data-target="near-you-grid">
+          <span class="cat-pill-dot" style="background:#06B6D4"></span> Community
+        </button>
+      </div>
+    </div>
+
+    <div class="navbar-right">
+      <a href="map.html" class="btn btn-icon" title="Map view">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+      </a>
+      <button class="btn btn-icon theme-toggle" title="Toggle theme"></button>
+      <a href="#" class="btn btn-secondary btn-sm">Sign In</a>
+      <a href="#" class="btn btn-primary btn-sm">Sign Up</a>
+    </div>
+  </nav>
+
+  <!-- =========================================
+       HERO SECTION
+       ========================================= -->
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="hero-slide">
+        <img src="https://picsum.photos/seed/concert/1600/600" alt="Coldplay Concert">
+      </div>
+      <div class="hero-slide">
+        <img src="https://picsum.photos/seed/ade/1600/600" alt="ADE">
+      </div>
+      <div class="hero-slide">
+        <img src="https://picsum.photos/seed/soccer/1600/600" alt="Ajax vs PSV">
+      </div>
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-overlay-sides"></div>
+
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        Featured Worldwide
+      </div>
+      <h1 class="hero-title">Discover, Connect and LinkUp</h1>
+      <p class="hero-subtitle">Find events worldwide — from stadium concerts to secret rooftop parties. Your next great experience is one tap away.</p>
+      <div class="hero-actions">
+        <a href="#near-you" class="btn btn-primary btn-lg">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Explore Events
+        </a>
+        <a href="map.html" class="btn btn-secondary btn-lg">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/></svg>
+          View on Map
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-badge">
+      <div class="hero-badge-label">This Weekend</div>
+      <div class="hero-badge-value">8 Events</div>
+      <div class="hero-badge-sub">worldwide</div>
+    </div>
+
+    <div class="hero-dots">
+      <div class="hero-dot active"></div>
+      <div class="hero-dot"></div>
+      <div class="hero-dot"></div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       MUSIC EVENTS ROW
+       ========================================= -->
+  <section class="section animate-on-scroll">
+    <div class="section-header">
+      <h2 class="section-title">
+        <div class="section-title-icon" style="background:rgba(255,60,172,0.12);color:#FF3CAC">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        </div>
+        Music
+      </h2>
+      <a href="feed.html" class="section-link">See all →</a>
+    </div>
+    <div class="scroll-row-wrap">
+      <button class="scroll-arrow scroll-arrow-left">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <div class="scroll-row" id="music-row"></div>
+      <button class="scroll-arrow scroll-arrow-right">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- =========================================
+       SPORTS ROW
+       ========================================= -->
+  <section class="section animate-on-scroll">
+    <div class="section-header">
+      <h2 class="section-title">
+        <div class="section-title-icon" style="background:rgba(34,197,94,0.12);color:#22C55E">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M4.93 4.93l4.24 4.24"/><path d="M14.83 9.17l4.24-4.24"/><path d="M14.83 14.83l4.24 4.24"/><path d="M9.17 14.83l-4.24 4.24"/></svg>
+        </div>
+        Sports
+      </h2>
+      <a href="feed.html" class="section-link">See all →</a>
+    </div>
+    <div class="scroll-row-wrap">
+      <button class="scroll-arrow scroll-arrow-left">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <div class="scroll-row" id="sports-row"></div>
+      <button class="scroll-arrow scroll-arrow-right">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- =========================================
+       STUDENT ROW
+       ========================================= -->
+  <section class="section animate-on-scroll">
+    <div class="section-header">
+      <h2 class="section-title">
+        <div class="section-title-icon" style="background:rgba(0,168,255,0.12);color:#00A8FF">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        </div>
+        Student Nights
+      </h2>
+      <a href="feed.html" class="section-link">See all →</a>
+    </div>
+    <div class="scroll-row-wrap">
+      <button class="scroll-arrow scroll-arrow-left">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <div class="scroll-row" id="student-row"></div>
+      <button class="scroll-arrow scroll-arrow-right">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- =========================================
+       NEAR YOU SECTION
+       ========================================= -->
+  <section class="section" id="near-you">
+    <div class="section-header animate-on-scroll">
+      <h2 class="section-title">
+        <div class="section-title-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        Near You
+      </h2>
+      <a href="map.html" class="section-link">Open Map →</a>
+    </div>
+
+    <!-- Skeleton -->
+    <div class="skeleton-container event-grid-4" data-target="near-you-grid" style="padding:4px 24px 16px">
+      <div class="skeleton-card">
+        <div class="skeleton-img"></div>
+        <div class="skeleton-body">
+          <div class="skeleton-line medium"></div>
+          <div class="skeleton-line short"></div>
+          <div class="skeleton-line short"></div>
+        </div>
+      </div>
+      <div class="skeleton-card">
+        <div class="skeleton-img"></div>
+        <div class="skeleton-body">
+          <div class="skeleton-line medium"></div>
+          <div class="skeleton-line short"></div>
+          <div class="skeleton-line short"></div>
+        </div>
+      </div>
+      <div class="skeleton-card">
+        <div class="skeleton-img"></div>
+        <div class="skeleton-body">
+          <div class="skeleton-line medium"></div>
+          <div class="skeleton-line short"></div>
+          <div class="skeleton-line short"></div>
+        </div>
+      </div>
+      <div class="skeleton-card">
+        <div class="skeleton-img"></div>
+        <div class="skeleton-body">
+          <div class="skeleton-line medium"></div>
+          <div class="skeleton-line short"></div>
+          <div class="skeleton-line short"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="near-you-grid" class="event-grid-4"></div>
+  </section>
+
+  <!-- =========================================
+       FRIENDS ARE GOING
+       ========================================= -->
+  <section class="section animate-on-scroll">
+    <div class="section-header">
+      <h2 class="section-title">
+        <div class="section-title-icon" style="background:rgba(255,60,172,0.12);color:#FF3CAC">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        Friends Are Going
+      </h2>
+      <a href="feed.html" class="section-link">Social Feed →</a>
+    </div>
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);margin:0 24px;" id="friends-feed">
+      <div class="friends-feed-item">
+        <img src="https://picsum.photos/seed/sarah/100/100" alt="Sarah" class="friends-feed-avatar">
+        <div class="friends-feed-text">
+          <strong>Sarah K.</strong> <span>is going to</span> <a href="event.html" class="event-link">ADE Closing Night</a>
+          <div style="font-size:12px;color:var(--text-subtle);margin-top:2px;">2 hours ago · Paradiso</div>
+        </div>
+        <img src="https://picsum.photos/seed/ade/200/100" alt="" class="friends-feed-event-img">
+      </div>
+      <div class="friends-feed-item">
+        <img src="https://picsum.photos/seed/marcus/100/100" alt="Marcus" class="friends-feed-avatar">
+        <div class="friends-feed-text">
+          <strong>Marcus L.</strong> <span>is hosting</span> <a href="event.html" class="event-link">Coldplay — Music of the Spheres Tour</a>
+          <div style="font-size:12px;color:var(--text-subtle);margin-top:2px;">5 hours ago · Ziggo Dome</div>
+        </div>
+        <img src="https://picsum.photos/seed/concert/200/100" alt="" class="friends-feed-event-img">
+      </div>
+      <div class="friends-feed-item">
+        <img src="https://picsum.photos/seed/emma/100/100" alt="Emma" class="friends-feed-avatar">
+        <div class="friends-feed-text">
+          <strong>Emma W.</strong> <span>is going to</span> <a href="event.html" class="event-link">Tokyo Ramen &amp; Street Food Night</a>
+          <div style="font-size:12px;color:var(--text-subtle);margin-top:2px;">1 day ago · Shinjuku, Tokyo</div>
+        </div>
+        <img src="https://picsum.photos/seed/food/200/100" alt="" class="friends-feed-event-img">
+      </div>
+      <div class="friends-feed-item">
+        <img src="https://picsum.photos/seed/diego/100/100" alt="Diego" class="friends-feed-avatar">
+        <div class="friends-feed-text">
+          <strong>Diego R.</strong> <span>and <strong>Tom H.</strong> are going to</span> <a href="event.html" class="event-link">Ajax vs PSV — Eredivisie Clash</a>
+          <div style="font-size:12px;color:var(--text-subtle);margin-top:2px;">3 hours ago · Johan Cruyff Arena</div>
+        </div>
+        <img src="https://picsum.photos/seed/soccer/200/100" alt="" class="friends-feed-event-img">
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       TRENDING THIS WEEK
+       ========================================= -->
+  <section class="section animate-on-scroll">
+    <div class="section-header">
+      <h2 class="section-title">
+        <div class="section-title-icon" style="background:rgba(255,214,10,0.12);color:#FFD60A">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+        </div>
+        Trending This Week
+      </h2>
+      <a href="feed.html" class="section-link">See all →</a>
+    </div>
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);margin:0 24px;" id="trending-list"></div>
+  </section>
+
+  <!-- =========================================
+       FOOD & ARTS ROW
+       ========================================= -->
+  <section class="section animate-on-scroll">
+    <div class="section-header">
+      <h2 class="section-title">
+        <div class="section-title-icon" style="background:rgba(255,107,43,0.12);color:#FF6B2B">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+        </div>
+        Food & Arts
+      </h2>
+      <a href="feed.html" class="section-link">See all →</a>
+    </div>
+    <div class="scroll-row-wrap">
+      <button class="scroll-arrow scroll-arrow-left">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <div class="scroll-row" id="food-arts-row"></div>
+      <button class="scroll-arrow scroll-arrow-right">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- =========================================
+       NEWLY POSTED
+       ========================================= -->
+  <section class="section animate-on-scroll">
+    <div class="section-header">
+      <h2 class="section-title">
+        <div class="section-title-icon" style="background:rgba(6,182,212,0.12);color:#06B6D4">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        Newly Posted
+      </h2>
+      <a href="create.html" class="section-link">Create Event →</a>
+    </div>
+    <div class="event-grid" id="newly-posted"></div>
+  </section>
+
+  <!-- =========================================
+       FOOTER
+       ========================================= -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="logo" title="Discover, Connect and LinkUp">
+          <img src="IMG-20260326-WA0003-removebg-preview.png" alt="LinkUp" class="logo-img">
+        </a>
+        <p class="footer-slogan">Discover, Connect and LinkUp</p>
+        <p>The social event discovery platform for the world. Find, join, and create events that matter to you.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Discover</div>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="map.html">Map View</a>
+          <a href="feed.html">Social Feed</a>
+          <a href="event.html">Event Detail</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Create</div>
+        <div class="footer-links">
+          <a href="create.html">Create Event</a>
+          <a href="profile.html">My Profile</a>
+          <a href="#">Boost Event</a>
+          <a href="#">Organiser Guide</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">LinkUp</div>
+        <div class="footer-links">
+          <a href="#">About</a>
+          <a href="#">Blog</a>
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 LinkUp. Connecting the world.</span>
+      <span>Made with ⚡ by the LinkUp team</span>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom Nav -->
+  <nav class="mobile-nav">
+    <div class="mobile-nav-inner">
+      <a href="index.html" class="mobile-nav-item active">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Home
+      </a>
+      <a href="map.html" class="mobile-nav-item">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/></svg>
+        Map
+      </a>
+      <a href="create.html" class="mobile-nav-item">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        Create
+      </a>
+      <a href="feed.html" class="mobile-nav-item">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        Feed
+      </a>
+      <a href="profile.html" class="mobile-nav-item">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Profile
+      </a>
+    </div>
+  </nav>
+
+  <!-- AI Chat Widget -->
+  <button class="ai-chat-btn has-mobile-nav" title="Ask LinkUp AI">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+  </button>
+
+  <div class="ai-chat-drawer has-mobile-nav">
+    <div class="ai-chat-header">
+      <div class="ai-chat-header-info">
+        <div class="ai-chat-avatar">⚡</div>
+        <div>
+          <div class="ai-chat-title">LinkUp AI</div>
+          <div class="ai-chat-status">Online</div>
+        </div>
+      </div>
+      <button class="btn-ghost btn-icon" onclick="document.querySelector('.ai-chat-drawer').classList.remove('open')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="ai-messages">
+      <div class="ai-msg bot">
+        <div class="ai-msg-bubble">Hey! 👋 I'm your worldwide event guide. Ask me about music, sports, free events, or what's on this weekend anywhere in the world!</div>
+      </div>
+    </div>
+    <div class="ai-suggestions">
+      <button class="ai-suggestion-chip">What's on this weekend in London?</button>
+      <button class="ai-suggestion-chip">Free events in Tokyo</button>
+      <button class="ai-suggestion-chip">Best music events worldwide</button>
+      <button class="ai-suggestion-chip">Networking events in NYC</button>
+    </div>
+    <div class="ai-chat-input-wrap">
+      <input type="text" class="ai-chat-input" placeholder="Ask about events…">
+      <button class="ai-send-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast container -->
+  <div id="toast-container"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      // Render category rows
+      const musicEvents = EVENTS.filter(e => e.category === 'Music');
+      renderEventCards(musicEvents, 'music-row');
+
+      const sportsEvents = EVENTS.filter(e => e.category === 'Sports');
+      renderEventCards(sportsEvents, 'sports-row');
+
+      const studentEvents = EVENTS.filter(e => e.category === 'Student');
+      renderEventCards(studentEvents, 'student-row');
+
+      // Food & Arts combined
+      const foodArts = EVENTS.filter(e => e.category === 'Food' || e.category === 'Arts');
+      renderEventCards(foodArts, 'food-arts-row');
+
+      // Near You — first 8 events
+      renderEventCards(EVENTS.slice(0, 8), 'near-you-grid');
+
+      // Newly posted — last 6
+      renderEventCards(EVENTS.slice(-6), 'newly-posted');
+
+      // Trending list
+      const trendingList = document.getElementById('trending-list');
+      const topEvents = [...EVENTS].sort((a,b) => b.attendees - a.attendees).slice(0, 5);
+      topEvents.forEach((ev, i) => {
+        const color = CAT_COLORS[ev.category] || '#D94F28';
+        const item = document.createElement('div');
+        item.className = 'trending-item animate-on-scroll';
+        item.innerHTML = `
+          <div class="trending-rank ${i < 3 ? 'top' : ''}">${i + 1}</div>
+          <img src="${ev.image}" alt="${ev.title}" class="trending-img">
+          <div class="trending-info">
+            <div class="trending-title">${ev.title}</div>
+            <div class="trending-meta">
+              <span style="color:${color}">${ev.category}</span>
+              <span>${formatDate(ev.date)}</span>
+              <span>👥 ${ev.attendees.toLocaleString()}</span>
+              <span style="color:${ev.price===0?'#22C55E':'var(--text-muted)'}">${ev.price===0?'Free':'€'+ev.price}</span>
+            </div>
+          </div>
+          <button class="btn-going btn-pill btn-sm" onclick="handleGoing(this, ${ev.id})">Going</button>
+        `;
+        item.addEventListener('click', function(e) {
+          if (!e.target.classList.contains('btn-going')) {
+            window.location.href = 'event.html';
+          }
+        });
+        trendingList.appendChild(item);
+      });
+
+      // Scroll rows need event-card flex layout
+      document.querySelectorAll('.scroll-row .event-card').forEach(card => {
+        card.style.flex = '0 0 280px';
+      });
+    });
+  </script>
+</body>
+</html>
