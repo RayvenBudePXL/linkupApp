@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Social Feed | LinkUp</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="navbar-left">
+      <a href="index.html" class="logo">
+        <img src="IMG-20260326-WA0003-removebg-preview.png" alt="LinkUp" class="logo-img">
+      </a>
+    </div>
+    <div class="navbar-center">
+      <div class="search-wrap">
+        <span class="search-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+        <input type="text" class="search-input" placeholder="Search the feed…">
+      </div>
+    </div>
+    <div class="navbar-right">
+      <a href="map.html" class="btn btn-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/></svg></a>
+      <button class="btn btn-icon theme-toggle"></button>
+      <a href="#" class="btn btn-secondary btn-sm">Sign In</a>
+      <a href="#" class="btn btn-primary btn-sm">Sign Up</a>
+    </div>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <div style="background:var(--surface);border-bottom:1px solid var(--border);padding:20px 24px;">
+    <div style="max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+      <div>
+        <h1 style="font-size:22px;font-weight:900;">Social Feed</h1>
+        <p style="font-size:13px;color:var(--text-muted);margin-top:2px;">See what your friends are up to around the world</p>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-secondary btn-sm" onclick="showToast('Feed refreshed!','success')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          Refresh
+        </button>
+        <button class="btn btn-primary btn-sm">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="23" y1="11" x2="17" y2="11"/><line x1="20" y1="8" x2="20" y2="14"/></svg>
+          Find Friends
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEED LAYOUT -->
+  <div class="feed-layout">
+
+    <!-- MAIN FEED -->
+    <div>
+
+      <!-- Feed filters -->
+      <div style="display:flex;gap:8px;margin-bottom:20px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;">
+        <button class="btn btn-primary btn-sm btn-pill" id="filter-all" onclick="setFeedFilter('all',this)">All Activity</button>
+        <button class="btn btn-secondary btn-sm btn-pill" id="filter-going" onclick="setFeedFilter('going',this)">Going</button>
+        <button class="btn btn-secondary btn-sm btn-pill" id="filter-hosting" onclick="setFeedFilter('hosting',this)">Hosting</button>
+        <button class="btn btn-secondary btn-sm btn-pill" id="filter-interested" onclick="setFeedFilter('interested',this)">Interested</button>
+      </div>
+
+      <!-- Feed items container -->
+      <div id="feed-items-container"></div>
+
+      <!-- Load more -->
+      <div style="text-align:center;padding:20px 0;">
+        <button class="btn btn-secondary" onclick="loadMoreFeed()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          Load More
+        </button>
+      </div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div>
+
+      <!-- Who's Active -->
+      <div class="sidebar-card animate-on-scroll">
+        <div class="sidebar-card-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline;margin-right:6px;"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>
+          Active Now
+        </div>
+        <div id="active-users"></div>
+      </div>
+
+      <!-- People You May Know -->
+      <div class="sidebar-card animate-on-scroll">
+        <div class="sidebar-card-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline;margin-right:6px;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="23" y1="11" x2="17" y2="11"/><line x1="20" y1="8" x2="20" y2="14"/></svg>
+          People You May Know
+        </div>
+        <div id="suggested-users"></div>
+      </div>
+
+      <!-- Popular This Week -->
+      <div class="sidebar-card animate-on-scroll">
+        <div class="sidebar-card-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline;margin-right:6px;"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/></svg>
+          Popular This Week
+        </div>
+        <div id="popular-events"></div>
+      </div>
+
+      <!-- Categories -->
+      <div class="sidebar-card animate-on-scroll">
+        <div class="sidebar-card-title">Browse by Category</div>
+        <div style="display:flex;flex-wrap:wrap;gap:7px;">
+          <a href="index.html" class="cat-pill" style="text-decoration:none;"><span class="cat-pill-dot" style="background:#22C55E"></span>Sports</a>
+          <a href="index.html" class="cat-pill" style="text-decoration:none;"><span class="cat-pill-dot" style="background:#FF3CAC"></span>Music</a>
+          <a href="index.html" class="cat-pill" style="text-decoration:none;"><span class="cat-pill-dot" style="background:#00A8FF"></span>Student</a>
+          <a href="index.html" class="cat-pill" style="text-decoration:none;"><span class="cat-pill-dot" style="background:#FFD60A"></span>Arts</a>
+          <a href="index.html" class="cat-pill" style="text-decoration:none;"><span class="cat-pill-dot" style="background:#FF6B2B"></span>Food</a>
+          <a href="index.html" class="cat-pill" style="text-decoration:none;"><span class="cat-pill-dot" style="background:#7C3AED"></span>Network</a>
+          <a href="index.html" class="cat-pill" style="text-decoration:none;"><span class="cat-pill-dot" style="background:#06B6D4"></span>Community</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <img src="IMG-20260326-WA0003-removebg-preview.png" alt="LinkUp" class="logo-img">
+        </a>
+        <p class="footer-slogan">Discover, Connect and LinkUp</p>
+        <p>The social event discovery platform for the world.</p>
+      </div>
+      <div><div class="footer-col-title">Pages</div><div class="footer-links"><a href="index.html">Home</a><a href="map.html">Map</a><a href="event.html">Events</a><a href="create.html">Create</a><a href="profile.html">Profile</a></div></div>
+      <div><div class="footer-col-title">LinkUp</div><div class="footer-links"><a href="#">About</a><a href="#">Privacy</a><a href="#">Terms</a></div></div>
+      <div><div class="footer-col-title">Connect</div><div class="footer-links"><a href="#">Twitter</a><a href="#">Instagram</a></div></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 LinkUp. Connecting the world.</span><span>Made with ⚡</span></div>
+  </footer>
+
+  <!-- Mobile nav -->
+  <nav class="mobile-nav">
+    <div class="mobile-nav-inner">
+      <a href="index.html" class="mobile-nav-item"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Home</a>
+      <a href="map.html" class="mobile-nav-item"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/></svg>Map</a>
+      <a href="create.html" class="mobile-nav-item"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>Create</a>
+      <a href="feed.html" class="mobile-nav-item active"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Feed</a>
+      <a href="profile.html" class="mobile-nav-item"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Profile</a>
+    </div>
+  </nav>
+
+  <!-- AI Chat -->
+  <button class="ai-chat-btn has-mobile-nav" title="Ask LinkUp AI">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+  </button>
+  <div class="ai-chat-drawer has-mobile-nav">
+    <div class="ai-chat-header">
+      <div class="ai-chat-header-info">
+        <div class="ai-chat-avatar">⚡</div>
+        <div><div class="ai-chat-title">LinkUp AI</div><div class="ai-chat-status">Online</div></div>
+      </div>
+      <button class="btn-ghost btn-icon" onclick="document.querySelector('.ai-chat-drawer').classList.remove('open')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div class="ai-messages"><div class="ai-msg bot"><div class="ai-msg-bubble">See what's trending worldwide! Ask me about the hottest events this week 🔥</div></div></div>
+    <div class="ai-suggestions"><button class="ai-suggestion-chip">What's trending?</button><button class="ai-suggestion-chip">Free events</button><button class="ai-suggestion-chip">Music events</button></div>
+    <div class="ai-chat-input-wrap">
+      <input type="text" class="ai-chat-input" placeholder="Ask about events…">
+      <button class="ai-send-btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    const feedActions = [
+      { userId: 0, eventId: 0, action: 'going', timeAgo: '2 minutes ago' },
+      { userId: 1, eventId: 7, action: 'hosting', timeAgo: '15 minutes ago' },
+      { userId: 2, eventId: 2, action: 'interested', timeAgo: '32 minutes ago' },
+      { userId: 3, eventId: 1, action: 'going', timeAgo: '1 hour ago' },
+      { userId: 4, eventId: 10, action: 'going', timeAgo: '1 hour ago' },
+      { userId: 5, eventId: 12, action: 'hosting', timeAgo: '2 hours ago' },
+      { userId: 6, eventId: 4, action: 'going', timeAgo: '3 hours ago' },
+      { userId: 7, eventId: 5, action: 'interested', timeAgo: '4 hours ago' },
+      { userId: 0, eventId: 13, action: 'interested', timeAgo: '5 hours ago' },
+      { userId: 1, eventId: 14, action: 'going', timeAgo: '6 hours ago' },
+      { userId: 2, eventId: 16, action: 'going', timeAgo: '8 hours ago' },
+      { userId: 3, eventId: 17, action: 'interested', timeAgo: '10 hours ago' },
+    ];
+
+    const actionLabels = {
+      going: 'is going to',
+      hosting: 'is hosting',
+      interested: 'is interested in'
+    };
+
+    const actionColors = {
+      going: '#22C55E',
+      hosting: '#D94F28',
+      interested: '#FFD60A'
+    };
+
+    function buildFeedItem(feedAction) {
+      const user = USERS[feedAction.userId];
+      const event = EVENTS[feedAction.eventId];
+      if (!user || !event) return null;
+      const color = CAT_COLORS[event.category] || '#D94F28';
+      const likeCount = Math.floor(Math.random() * 30) + 1;
+      const commentCount = Math.floor(Math.random() * 10);
+
+      const item = document.createElement('div');
+      item.className = 'feed-item animate-on-scroll';
+      item.dataset.action = feedAction.action;
+      item.innerHTML = `
+        <div class="feed-item-header">
+          <img src="${user.avatar}" alt="${user.name}" class="feed-item-avatar">
+          <div class="feed-item-meta">
+            <div>
+              <span class="feed-item-author">${user.name}</span>
+              <span class="feed-item-action"> ${actionLabels[feedAction.action]} <a href="event.html" class="event-name">${event.title}</a></span>
+            </div>
+            <div class="feed-item-time">${feedAction.timeAgo}</div>
+          </div>
+          <div style="margin-left:auto;display:flex;align-items:center;gap:6px;">
+            <span style="font-size:11px;font-weight:700;color:${actionColors[feedAction.action]};background:rgba(0,0,0,0.2);border:1px solid ${actionColors[feedAction.action]}44;padding:3px 9px;border-radius:20px;text-transform:uppercase;letter-spacing:0.3px;">${feedAction.action}</span>
+          </div>
+        </div>
+
+        <div class="feed-event-compact" onclick="window.location='event.html'" style="cursor:pointer;">
+          <img src="${event.image}" alt="${event.title}" class="feed-event-compact-img">
+          <div class="feed-event-compact-body">
+            <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;">
+              <span style="font-size:10px;font-weight:700;text-transform:uppercase;background:${color};color:#fff;padding:2px 7px;border-radius:10px;">${event.category}</span>
+              ${event.boosted ? '<span style="font-size:10px;font-weight:700;background:linear-gradient(135deg,#FFD60A,#FF6B2B);color:#fff;padding:2px 7px;border-radius:10px;">⚡ Boosted</span>' : ''}
+            </div>
+            <div class="feed-event-compact-title">${event.title}</div>
+            <div class="feed-event-compact-meta">
+              📅 ${formatDate(event.date)} · ⏰ ${event.time}
+            </div>
+            <div class="feed-event-compact-meta">
+              📍 ${event.location} ·
+              <span style="color:${event.price===0?'#22C55E':'var(--text-muted)'};">${event.price===0?'Free':'€'+event.price}</span> ·
+              👥 ${event.attendees.toLocaleString()}
+            </div>
+          </div>
+        </div>
+
+        <div class="feed-item-actions">
+          <button class="feed-action-btn like-btn" data-count="${likeCount}">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            ${likeCount}
+          </button>
+          <button class="feed-action-btn" onclick="showToast('Comments coming soon!','info')">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            ${commentCount}
+          </button>
+          <button class="feed-action-btn share-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+            Share
+          </button>
+          <div style="margin-left:auto;">
+            <button class="btn-going btn-pill btn-sm" onclick="handleGoing(this,${event.id})">Going</button>
+          </div>
+        </div>
+      `;
+      return item;
+    }
+
+    let currentFilter = 'all';
+
+    function renderFeed(filter) {
+      const container = document.getElementById('feed-items-container');
+      container.innerHTML = '';
+      const filtered = filter === 'all' ? feedActions : feedActions.filter(f => f.action === filter);
+      filtered.forEach(feedAction => {
+        const item = buildFeedItem(feedAction);
+        if (item) container.appendChild(item);
+      });
+      observeAnimations();
+
+      // Re-attach like buttons
+      container.querySelectorAll('.like-btn').forEach(btn => {
+        btn.addEventListener('click', function () {
+          const count = parseInt(this.dataset.count || 0);
+          if (this.classList.contains('liked')) {
+            this.classList.remove('liked');
+            this.dataset.count = count - 1;
+            this.style.color = '';
+            this.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg> ${count - 1}`;
+          } else {
+            this.classList.add('liked');
+            this.dataset.count = count + 1;
+            this.style.color = '#FF3CAC';
+            this.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="#FF3CAC" stroke="#FF3CAC" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg> ${count + 1}`;
+          }
+        });
+      });
+    }
+
+    window.setFeedFilter = function(filter, btn) {
+      currentFilter = filter;
+      document.querySelectorAll('#filter-all,#filter-going,#filter-hosting,#filter-interested').forEach(b => {
+        b.className = 'btn btn-secondary btn-sm btn-pill';
+      });
+      btn.className = 'btn btn-primary btn-sm btn-pill';
+      renderFeed(filter);
+    };
+
+    window.loadMoreFeed = function() {
+      showToast('Loading more posts…', 'info');
+    };
+
+    document.addEventListener('DOMContentLoaded', function () {
+      renderFeed('all');
+
+      // Active users
+      const activeContainer = document.getElementById('active-users');
+      [0,1,2,3].forEach(i => {
+        const user = USERS[i];
+        const item = document.createElement('div');
+        item.style.cssText = 'display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);';
+        item.innerHTML = `
+          <div style="position:relative;">
+            <img src="${user.avatar}" alt="${user.name}" style="width:36px;height:36px;border-radius:50%;object-fit:cover;">
+            <div style="position:absolute;bottom:1px;right:1px;width:9px;height:9px;border-radius:50%;background:#22C55E;border:1.5px solid var(--surface);"></div>
+          </div>
+          <div style="flex:1;">
+            <div style="font-size:13px;font-weight:600;">${user.name}</div>
+            <div style="font-size:11px;color:var(--text-muted);">Active now</div>
+          </div>
+        `;
+        activeContainer.appendChild(item);
+      });
+
+      // Suggested users
+      const suggestedContainer = document.getElementById('suggested-users');
+      renderUserCards(USERS.slice(4, 8), 'suggested-users');
+
+      // Popular events
+      const popularContainer = document.getElementById('popular-events');
+      const topEvents = [...EVENTS].sort((a,b) => b.attendees - a.attendees).slice(0, 4);
+      topEvents.forEach(ev => {
+        const color = CAT_COLORS[ev.category] || '#D94F28';
+        const item = document.createElement('div');
+        item.className = 'popular-event-item';
+        item.style.cursor = 'pointer';
+        item.innerHTML = `
+          <img src="${ev.image}" alt="${ev.title}" class="popular-event-img">
+          <div style="flex:1;min-width:0;">
+            <div class="popular-event-title">${ev.title}</div>
+            <div class="popular-event-meta">
+              <span style="color:${color}">${ev.category}</span> · 👥 ${ev.attendees.toLocaleString()}
+            </div>
+          </div>
+        `;
+        item.addEventListener('click', () => window.location.href = 'event.html');
+        popularContainer.appendChild(item);
+      });
+    });
+  </script>
+</body>
+</html>
